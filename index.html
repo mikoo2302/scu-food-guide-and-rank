@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="川大江安、望江、华西三校区食堂红黑榜：菜品位置、价格、推荐与避雷评价。人工智能课程作业。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍚</text></svg>">
+<title>川大干饭红黑榜 · 三校区食堂指南</title>
+<style>
+  :root{
+    --paper:#f6f1e7; --card:#fffdf9; --ink:#1b1712; --muted:#7c7164;
+    --line:#e3dac9; --red:#c8102e; --red-bg:#fbeaec; --gold:#a9741c;
+    --black:#2a241d; --green:#1f7a4d; --shadow:0 10px 30px rgba(60,45,25,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);background:var(--paper);line-height:1.6;
+    background-image:radial-gradient(rgba(120,95,60,.09) 1px,transparent 1px);
+    background-size:22px 22px;
+  }
+  button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit}
+  button{cursor:pointer;border:none;background:none}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:#f3c6cd}
+
+  /* ---------- 顶栏 ---------- */
+  .top{position:sticky;top:0;z-index:60;background:rgba(246,241,231,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+  .brand{font-family:"Songti SC","STZhongsong","SimSun",serif;font-weight:900;font-size:20px;letter-spacing:.5px;white-space:nowrap}
+  .brand span{color:var(--red)}
+  .brand small{font-family:inherit;font-size:10px;letter-spacing:2px;color:var(--muted);display:block;font-weight:600}
+  .top nav{display:flex;gap:18px;margin-left:auto;font-size:14px;color:var(--muted)}
+  .top nav a:hover{color:var(--red)}
+  .btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;transition:.2s}
+  .btn:hover{border-color:var(--red);color:var(--red);transform:translateY(-1px)}
+  .btn-red{background:var(--red);border-color:var(--red);color:#fff}
+  .btn-red:hover{background:#a80d26;color:#fff}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;border-radius:26px;padding:34px 34px 26px;
+    background:radial-gradient(120% 160% at 90% 0%,#3a2a22 0%,#1b1712 55%,#14100c 100%);
+    color:#f7efe2;box-shadow:var(--shadow);
+  }
+  .hero:after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(200,16,46,.35),transparent 65%)}
+  .hero-tag{display:inline-flex;gap:8px;align-items:center;font-size:11px;letter-spacing:3px;color:#e7c9a6;border:1px solid rgba(231,201,166,.35);padding:4px 12px;border-radius:999px}
+  .hero h1{font-family:"Songti SC","STZhongsong","SimSun",serif;font-size:42px;line-height:1.25;margin:16px 0 10px;font-weight:900;letter-spacing:1px}
+  .hero h1 em{font-style:normal;color:#ff5a6e}
+  .hero p{max-width:640px;color:#cbbcab;font-size:14px}
+  .hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .hstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 16px;min-width:110px}
+  .hstat b{display:block;font-size:22px;font-weight:900;color:#fff;line-height:1.3}
+  .hstat span{font-size:11px;color:#b7a894;letter-spacing:1px}
+  .hero-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .hero-actions .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#f7efe2}
+  .hero-actions .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+  /* ---------- 面板 ---------- */
+  .panel{margin-top:34px}
+  .panel-head{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px}
+  .panel-head h2{font-family:"Songti SC","STZhongsong","SimSun",serif;font-size:26px;letter-spacing:1px}
+  .panel-head .sub{font-size:13px;color:var(--muted);margin-bottom:3px}
+  .panel-head .count{margin-left:auto;font-size:13px;color:var(--muted)}
+
+  /* ---------- 控件 ---------- */
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+  .seg{display:inline-flex;background:#efe7d8;border-radius:999px;padding:3px;gap:2px}
+  .seg button{padding:7px 14px;border-radius:999px;font-size:13px;color:var(--muted);font-weight:700}
+  .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(60,45,25,.10)}
+  .search{position:relative;flex:1;min-width:200px}
+  .search input{width:100%;padding:10px 14px 10px 36px;border:1px solid var(--line);border-radius:12px;background:var(--card);outline:none}
+  .search input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.08)}
+  .search .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px}
+  select{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);outline:none}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--muted);font-weight:600}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#f6f1e7}
+
+  /* ---------- 卡片 ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .card{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:16px;display:flex;gap:14px;transition:.2s;box-shadow:0 1px 0 rgba(255,255,255,.6) inset;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#d8cbb4}
+  .card .emoji{width:62px;height:62px;flex:0 0 62px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:#f4ecdd}
+  .card .body{flex:1;min-width:0}
+  .card .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card .name{font-weight:900;font-size:16px;letter-spacing:.2px}
+  .badge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:.5px}
+  .badge.red{background:var(--red-bg);color:var(--red);border:1px solid #f3c2c9}
+  .badge.black{background:#eee9df;color:#4a3f33;border:1px solid #ddd2bf}
+  .card .loc{margin-top:5px;font-size:12px;color:var(--muted);display:flex;gap:5px;align-items:flex-start}
+  .card .desc{margin-top:7px;font-size:12.5px;color:#5c5145;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:11px;background:#f1e9da;color:#7a6544;padding:2px 8px;border-radius:6px}
+  .card .foot{margin-top:11px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .score{flex:1;min-width:90px}
+  .score .bar{height:6px;background:#eee5d5;border-radius:999px;overflow:hidden}
+  .score .bar i{display:block;height:100%;background:linear-gradient(90deg,#e0566a,var(--red));border-radius:999px}
+  .score small{font-size:11px;color:var(--muted)}
+  .price{font-weight:900;color:var(--red);font-size:15px;white-space:nowrap}
+  .price small{font-size:10px;color:var(--muted);font-weight:600}
+  .mini{padding:5px 10px;border-radius:9px;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
+  .mini:hover{border-color:var(--red);color:var(--red)}
+  .mini.on-up{background:var(--red);border-color:var(--red);color:#fff}
+  .mini.on-down{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  .empty{padding:40px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px;background:rgba(255,253,249,.6)}
+
+  /* ---------- 食堂地图 ---------- */
+  .map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .canteen{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+  .canteen h3{font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px}
+  .canteen h3 .dot{width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .canteen .addr{font-size:12px;color:var(--muted);margin-top:6px;min-height:36px}
+  .canteen .meta{display:flex;gap:14px;margin-top:10px;font-size:12px;color:var(--muted)}
+  .canteen .meta b{color:var(--ink)}
+  .canteen .top-dish{margin-top:10px;font-size:12.5px;background:#f6efe2;border-radius:9px;padding:6px 10px;display:flex;justify-content:space-between;gap:8px}
+  .canteen .top-dish span{color:var(--muted)}
+
+  /* ---------- 关于 ---------- */
+  .about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .about-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .about-card h3{font-size:15px;font-weight:900;margin-bottom:8px}
+  .about-card p{font-size:13px;color:var(--muted);line-height:1.7}
+
+  /* ---------- AI ---------- */
+  .ai-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;grid-template-columns:280px 1fr;gap:20px}
+  .ai-form .field{margin-bottom:12px}
+  .ai-form label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px;letter-spacing:.5px}
+  .ai-form select,.ai-form input[type=range]{width:100%}
+  .ai-form .val{font-weight:900;color:var(--red)}
+  .ai-result{background:#faf5ea;border:1px dashed #ddcfb6;border-radius:16px;padding:16px;min-height:200px}
+  .ai-result h4{font-size:14px;margin-bottom:10px;color:var(--muted);letter-spacing:1px}
+  .ai-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed #e3d6c0;align-items:center}
+  .ai-item:last-child{border-bottom:none}
+  .ai-item .e{font-size:24px;width:42px;height:42px;display:grid;place-items:center;background:#fff;border-radius:12px;border:1px solid #eadfca}
+  .ai-item .t{flex:1;min-width:0}
+  .ai-item .t b{font-size:14px}
+  .ai-item .t p{font-size:12px;color:var(--muted)}
+  .ai-item .s{font-weight:900;color:var(--red);font-size:13px}
+
+  /* ---------- 弹层 ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(24,18,12,.55);backdrop-filter:blur(3px);z-index:100;display:none;padding:18px;overflow:auto}
+  .overlay.open{display:grid;place-items:start center}
+  .modal{background:var(--card);border-radius:22px;width:min(680px,100%);margin:40px 0;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden;animation:pop .18s ease-out}
+  @keyframes pop{from{transform:translateY(10px);opacity:.6}to{transform:none;opacity:1}}
+  .modal-head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}
+  .modal-head h3{font-size:18px;font-weight:900;flex:1}
+  .x{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--muted);background:#f2ebdd}
+  .x:hover{background:var(--red);color:#fff}
+  .modal-body{padding:20px}
+  .modal-body h4{font-size:13px;letter-spacing:2px;color:var(--muted);margin:18px 0 8px}
+  .modal-body h4:first-child{margin-top:0}
+
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:13px}
+  .info-grid .k{color:var(--muted)}
+  .info-grid b{font-weight:800}
+
+  .review{border-top:1px solid var(--line);padding:12px 0}
+  .review .who{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+  .review .who b{color:var(--ink)}
+  .review .stars{color:var(--gold);letter-spacing:1px;font-size:12px}
+  .review p{font-size:13px;margin-top:4px;color:#453b30}
+
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px;letter-spacing:.5px}
+  .field input[type=text],.field input[type=number],.field select,.field textarea{
+    width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;outline:none
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.08)}
+  .field textarea{min-height:84px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stars-pick{display:flex;gap:6px;font-size:26px;color:#d9cdb8;user-select:none}
+  .stars-pick span{cursor:pointer;transition:.15s}
+  .stars-pick span.on{color:var(--gold);transform:scale(1.05)}
+  .hint{font-size:12px;color:var(--muted)}
+  .sentiment{margin-top:6px;font-size:12.5px;padding:8px 10px;border-radius:10px;background:#f4ecdd;color:#6b5a41}
+  .sentiment.pos{background:#e8f4ec;color:#1f7a4d}
+  .sentiment.neg{background:#fbeaec;color:var(--red)}
+  .modal-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;background:#fbf6ec;position:sticky;bottom:0}
+  .modal-foot .btn{padding:10px 18px;border-radius:11px}
+
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:200}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  footer{margin-top:50px;border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:var(--muted);font-size:12px}
+  footer b{color:var(--ink)}
+
+  @media (max-width:860px){
+    .ai-box{grid-template-columns:1fr}
+    .hero h1{font-size:30px}
+    .hero{padding:26px 22px}
+    .top nav a{display:none}
+    .top nav .btn{display:inline-flex}
+  }
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr}
+    .hstat{flex:1;min-width:0}
+    .panel-head h2{font-size:22px}
+    .two{grid-template-columns:1fr}
+    .info-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">川大干饭<span>红黑榜</span><small>SCU FOOD GUIDE</small></div>
+    <nav>
+      <a href="#list">干饭榜单</a>
+      <a href="#map">食堂地图</a>
+      <a href="#ai">AI 参谋</a>
+      <button class="btn btn-red" data-act="submit-open">+ 投喂评价</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-tag">JIANG'AN · WANGJIANG · HUAXI</div>
+    <h1>谁是食堂顶流？<br>谁又是<em>冤种套餐</em>？</h1>
+    <p>覆盖川大江安、望江、华西三个校区，收录食堂位置、窗口楼层、价格与真实评价。红榜放心冲，黑榜帮你避雷，吃前先看一眼。</p>
+    <div class="hero-stats" id="heroStats"></div>
+    <div class="hero-actions">
+      <button class="btn" data-act="random">🎲 今天吃啥</button>
+      <button class="btn" data-act="submit-open">✍️ 写一条评价</button>
+      <a class="btn" href="#map">📍 查看食堂位置</a>
+    </div>
+  </section>
+
+  <section id="list" class="panel">
+    <div class="panel-head">
+      <h2>干饭榜单</h2>
+      <span class="sub">按推荐度排序 · 数据来自同学投票</span>
+      <span class="count" id="resultCount"></span>
+    </div>
+
+    <div class="controls">
+      <div class="seg" id="campusSeg"></div>
+      <div class="search">
+        <span class="ico">🔍</span>
+        <input id="kw" type="text" placeholder="搜菜名、食堂、标签，比如「干锅」「桃林」">
+      </div>
+      <select id="canteenSel"></select>
+      <select id="sortSel">
+        <option value="score">按推荐度</option>
+        <option value="hot">按人气</option>
+        <option value="price">按价格从低到高</option>
+        <option value="new">按最新评价</option>
+      </select>
+    </div>
+
+    <div class="controls">
+      <div class="chips" id="catChips"></div>
+      <div class="seg" id="typeSeg" style="margin-left:auto">
+        <button data-act="type" data-v="all" class="on">全部</button>
+        <button data-act="type" data-v="red">红榜</button>
+        <button data-act="type" data-v="black">黑榜</button>
+      </div>
+    </div>
+
+    <div id="canteenChips" class="chips" style="margin-bottom:14px"></div>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" style="display:none">没有找到匹配的菜品，换个关键词，或者点右上角「投喂评价」新增一条。</div>
+  </section>
+
+  <section id="map" class="panel">
+    <div class="panel-head">
+      <h2>食堂地图</h2>
+      <span class="sub">按校区查看食堂位置、楼层与招牌菜</span>
+    </div>
+    <div class="controls">
+      <div class="seg" id="mapSeg">
+        <button data-act="map-campus" data-v="jiangan" class="on">江安校区</button>
+        <button data-act="map-campus" data-v="wangjiang">望江校区</button>
+        <button data-act="map-campus" data-v="huaxi">华西校区</button>
+      </div>
+      <span class="hint" id="mapHint"></span>
+    </div>
+    <div class="map-grid" id="mapGrid"></div>
+  </section>
+
+  <section id="ai" class="panel">
+    <div class="panel-head">
+      <h2>AI 干饭参谋</h2>
+      <span class="sub">预算 + 口味 + 场景，帮你从全部菜品里挑三个</span>
+    </div>
+    <div class="ai-box">
+      <div class="ai-form">
+        <div class="field">
+          <label>这顿预算：<span class="val" id="budgetVal">15</span> 元</label>
+          <input type="range" id="budget" min="6" max="35" value="15" step="1">
+        </div>
+        <div class="field">
+          <label>想吃什么</label>
+          <select id="taste">
+            <option value="不限">不限</option>
+            <option value="辣">来点辣的</option>
+            <option value="清淡">清淡一点</option>
+            <option value="面食">面食</option>
+            <option value="米饭">米饭</option>
+            <option value="小吃">小吃</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>今天什么场景</label>
+          <select id="scene">
+            <option value="赶时间">赶时间，越快越好</option>
+            <option value="犒劳">想犒劳一下自己</option>
+            <option value="减脂">减脂期，别太罪恶</option>
+          </select>
+        </div>
+        <button class="btn btn-red" id="aiRun" style="width:100%;padding:11px">生成推荐</button>
+        <p class="hint" style="margin-top:10px">推荐由本地加权评分算法生成，不联网、不上传数据。</p>
+      </div>
+      <div class="ai-result" id="aiResult">
+        <h4>等待生成 · 点左边的按钮</h4>
+        <p class="hint">算法会综合推荐度、人气、价格匹配度、口味标签和场景，给出三个候选。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="panel">
+    <div class="panel-head">
+      <h2>关于这个项目</h2>
+      <span class="sub">人工智能课程作业说明</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>📍 数据与位置信息</h3>
+        <p>收录 3 个校区、21 个食堂、27 个菜品。每条菜品记录都带校区 / 食堂 / 楼层 / 窗口 / 地标，可按食堂筛选，也能在「食堂地图」里按校区浏览。</p>
+      </div>
+      <div class="about-card">
+        <h3>🧮 推荐算法</h3>
+        <p>加权评分：推荐度 45% + 人气 20% + 预算匹配 20% + 口味 10% + 场景 5%。全部在浏览器本地计算，不联网、不上传。</p>
+      </div>
+      <div class="about-card">
+        <h3>💬 评价与情感分析</h3>
+        <p>评价保存在 localStorage，刷新不丢；提交时用「词典 + 规则」做轻量情感分析，辅助判断这条评价偏推荐还是偏避雷。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p><b>川大干饭红黑榜</b> · 人工智能课程作业 · 纯前端实现，数据保存在本机浏览器</p>
+  <p style="margin-top:6px">榜单仅供参考，口味因人而异；食堂信息以现场为准。 ·
+    <button class="mini" data-act="export" style="margin-left:6px">导出数据</button>
+    <button class="mini" data-act="import" style="margin-left:4px">导入数据</button>
+    <button class="mini" data-act="reset" style="margin-left:4px">重置示例数据</button>
+  </p>
+  <input type="file" id="importFile" accept=".json" hidden>
+</footer>
+
+<!-- 菜品详情 -->
+<div class="overlay" id="dishOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="dishTitle">菜品</h3>
+      <button class="x" data-act="close">×</button>
+    </div>
+    <div class="modal-body" id="dishBody"></div>
+    <div class="modal-foot">
+      <button class="btn" data-act="close">关闭</button>
+      <button class="btn btn-red" id="dishReviewBtn">写评价</button>
+    </div>
+  </div>
+</div>
+
+<!-- 投稿 -->
+<div class="overlay" id="submitOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>投喂一条评价</h3>
+      <button class="x" data-act="close">×</button>
+    </div>
+    <form id="reviewForm">
+      <div class="modal-body">
+        <div class="field">
+          <label>选择菜品</label>
+          <select id="rfDish"></select>
+        </div>
+        <label class="hint" style="display:flex;gap:6px;align-items:center;margin:-6px 0 14px">
+          <input type="checkbox" id="rfNew"> 找不到？新增一个菜品
+        </label>
+
+        <div id="newDishFields" style="display:none">
+          <div class="two">
+            <div class="field"><label>菜品名称</label><input type="text" id="rfName" placeholder="比如：麻辣香锅"></div>
+            <div class="field"><label>价格（元）</label><input type="number" id="rfPrice" min="0" step="0.5" value="15"></div>
+          </div>
+          <div class="two">
+            <div class="field"><label>校区</label>
+              <select id="rfCampus">
+                <option value="jiangan">江安校区</option>
+                <option value="wangjiang">望江校区</option>
+                <option value="huaxi">华西校区</option>
+              </select>
+            </div>
+            <div class="field"><label>食堂</label><select id="rfCanteen"></select></div>
+          </div>
+          <div class="two">
+            <div class="field"><label>楼层</label><input type="text" id="rfFloor" placeholder="如 2F"></div>
+            <div class="field"><label>窗口</label><input type="text" id="rfWindow" placeholder="如 08号窗口"></div>
+          </div>
+          <div class="field"><label>分类</label>
+            <select id="rfCat">
+              <option>米饭</option><option>面食</option><option>冒菜</option><option>干锅</option>
+              <option>炒菜</option><option>小吃</option><option>汤锅</option><option>轻食</option><option>饮品</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>打分</label>
+          <div class="stars-pick" id="rfStars">
+            <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>昵称</label>
+          <input type="text" id="rfUser" maxlength="16" placeholder="匿名干饭人">
+        </div>
+
+        <div class="field">
+          <label>一句话评价</label>
+          <textarea id="rfText" maxlength="160" placeholder="比如：分量很足，就是有点咸，饭点排队十分钟。"></textarea>
+          <div class="sentiment" id="rfSentiment">AI 情感分析：等待输入…</div>
+        </div>
+
+        <div class="field">
+          <label>标签（可多选）</label>
+          <div class="chips" id="rfTags"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-act="close">取消</button>
+        <button type="submit" class="btn btn-red">提交评价</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ================= 数据 ================= */
+const KEY = "scu_food_v1";
+const CAMPUS = {jiangan:"江安校区", wangjiang:"望江校区", huaxi:"华西校区"};
+const CAMPUS_ORDER = ["jiangan","wangjiang","huaxi"];
+
+const CANTEENS = [
+  {id:"x1",campus:"jiangan",name:"西园一餐厅",floors:2,landmark:"青春广场旁，正对长桥，离一教最近"},
+  {id:"x2",campus:"jiangan",name:"西园二餐厅",floors:2,landmark:"商业街末端，校医院后面"},
+  {id:"x3",campus:"jiangan",name:"东园三餐厅",floors:3,landmark:"外国语学院身后，靠近研究生宿舍"},
+  {id:"x4",campus:"jiangan",name:"江缘餐厅",floors:1,landmark:"一餐旁边，营业到 23:00"},
+  {id:"x5",campus:"jiangan",name:"川韵餐厅",floors:2,landmark:"江缘餐厅隔壁"},
+  {id:"x6",campus:"jiangan",name:"风味餐厅",floors:2,landmark:"二餐斜对面，红旗超市对面二楼"},
+  {id:"x7",campus:"jiangan",name:"馨苑食府",floors:2,landmark:"馨苑美食广场内"},
+  {id:"x8",campus:"jiangan",name:"牛肉馆",floors:1,landmark:"江安商业街中段"},
+  {id:"w1",campus:"wangjiang",name:"东园一食堂",floors:2,landmark:"东园宿舍区，靠近东门"},
+  {id:"w2",campus:"wangjiang",name:"东园二食堂",floors:1,landmark:"东园一食堂旁边"},
+  {id:"w3",campus:"wangjiang",name:"南园食堂",floors:2,landmark:"南园宿舍区"},
+  {id:"w4",campus:"wangjiang",name:"北园食堂",floors:2,landmark:"北园宿舍区，靠近北门"},
+  {id:"w5",campus:"wangjiang",name:"活动中心食堂",floors:3,landmark:"活动中心，三楼有教工餐厅"},
+  {id:"w6",campus:"wangjiang",name:"活动中心小吃城",floors:1,landmark:"活动中心一层，晚上也开"},
+  {id:"w7",campus:"wangjiang",name:"桃林面馆",floors:1,landmark:"桃林片区，面食为主"},
+  {id:"w8",campus:"wangjiang",name:"校园时光餐吧",floors:1,landmark:"校园时光片区，环境安静"},
+  {id:"w9",campus:"wangjiang",name:"风味食堂",floors:2,landmark:"望江风味档口集中地"},
+  {id:"w10",campus:"wangjiang",name:"清真食堂",floors:1,landmark:"望江清真档口"},
+  {id:"h1",campus:"huaxi",name:"东苑食堂",floors:3,landmark:"华西东苑，校区核心用餐点"},
+  {id:"h2",campus:"huaxi",name:"东苑小吃城",floors:1,landmark:"东苑食堂旁，小吃集中"},
+  {id:"h3",campus:"huaxi",name:"华西清真食堂",floors:1,landmark:"华西校区清真档口"}
+];
+
+const SEED = [
+  {id:"d1",name:"打卤面",campus:"jiangan",canteen:"x1",floor:"1F",window:"06号 西北风味",price:10,category:"面食",emoji:"🍜",
+   desc:"手擀面筋道，卤汁偏咸香，加个卤蛋更顶。",tags:["碳水炸弹","排队快"],up:128,down:12,reviews:[
+    {id:"r1",user:"早八战神",rating:5,text:"十块钱的快乐，面多卤香，阿姨给得也实在。",tags:["实惠"],time:"2026-11-18"},
+    {id:"r2",user:"江安土著",rating:4,text:"味道稳定，就是饭点排队有点长，建议错峰。",tags:["排队"],time:"2026-11-12"}
+  ]},
+  {id:"d2",name:"卤味麻辣拌",campus:"jiangan",canteen:"x1",floor:"1F",window:"12号",price:13,category:"小吃",emoji:"🌶️",
+   desc:"自选卤味现拌，红油和花生碎很香，微辣也够劲。",tags:["重口","分量足"],up:96,down:20,reviews:[]},
+  {id:"d3",name:"煲仔饭",campus:"jiangan",canteen:"x1",floor:"2F",window:"03号",price:16,category:"米饭",emoji:"🍚",
+   desc:"现点现煲，锅巴脆，腊味偏甜，等待约十分钟。",tags:["锅巴","现做"],up:88,down:9,reviews:[]},
+  {id:"d4",name:"冒菜",campus:"jiangan",canteen:"x2",floor:"1F",window:"08号",price:15,category:"冒菜",emoji:"🥘",
+   desc:"自选菜按重量算，汤底偏麻辣，下饭神器。",tags:["自选","下饭"],up:110,down:18,reviews:[]},
+  {id:"d5",name:"轻食沙拉",campus:"jiangan",canteen:"x2",floor:"2F",window:"02号",price:18,category:"轻食",emoji:"🥗",
+   desc:"鸡胸肉加蔬菜，酱汁偏少，性价比一般。",tags:["减脂","偏贵"],up:33,down:58,reviews:[
+    {id:"r3",user:"减脂第3天",rating:2,text:"分量真的小，十八块吃完还是饿，不如去楼下吃面。",tags:["分量小"],time:"2026-11-20"}
+  ]},
+  {id:"d6",name:"干锅鸡",campus:"jiangan",canteen:"x3",floor:"2F",window:"05号",price:22,category:"干锅",emoji:"🍗",
+   desc:"两人份，土豆和藕片很入味，锅气足。",tags:["锅气","两人份"],up:134,down:26,reviews:[
+    {id:"r4",user:"干饭搭子",rating:5,text:"两个人点一份刚好，土豆比鸡还好吃。",tags:["锅气"],time:"2026-11-16"}
+  ]},
+  {id:"d7",name:"套饭",campus:"jiangan",canteen:"x3",floor:"1F",window:"01号",price:12,category:"米饭",emoji:"🍱",
+   desc:"一荤两素，味道中规中矩，胜在便宜管饱。",tags:["便宜","管饱"],up:58,down:15,reviews:[]},
+  {id:"d8",name:"夜宵烧烤",campus:"jiangan",canteen:"x4",floor:"1F",window:"外摆",price:25,category:"小吃",emoji:"🍢",
+   desc:"晚上才出摊，价格偏高，出餐慢，适合不赶时间。",tags:["夜宵","出餐慢"],up:31,down:77,reviews:[
+    {id:"r5",user:"夜跑选手",rating:1,text:"等了四十分钟，串还有点凉，二十五块不如去外面吃。",tags:["慢"],time:"2026-11-19"}
+  ]},
+  {id:"d9",name:"川味小炒",campus:"jiangan",canteen:"x5",floor:"2F",window:"10号",price:20,category:"炒菜",emoji:"🥘",
+   desc:"现炒，油偏多，辣度可以选，配米饭很下饭。",tags:["下饭","偏油"],up:64,down:22,reviews:[]},
+  {id:"d10",name:"牛肉面",campus:"jiangan",canteen:"x6",floor:"2F",window:"04号",price:14,category:"面食",emoji:"🍜",
+   desc:"清汤牛肉面，牛肉给得实在，汤头清淡不齁。",tags:["清汤","牛肉多"],up:81,down:6,reviews:[]},
+  {id:"d11",name:"自选快餐",campus:"jiangan",canteen:"x7",floor:"1F",window:"自选台",price:15,category:"米饭",emoji:"🍛",
+   desc:"菜品种类多，按份计价，晚去选择会变少。",tags:["选择多"],up:47,down:19,reviews:[]},
+  {id:"d12",name:"牛肉汤",campus:"jiangan",canteen:"x8",floor:"1F",window:"01号",price:18,category:"汤锅",emoji:"🍲",
+   desc:"汤鲜肉烂，冬天来一碗很暖，可加粉丝。",tags:["暖胃","肉实在"],up:92,down:8,reviews:[]},
+
+  {id:"d13",name:"自选家常菜",campus:"wangjiang",canteen:"w1",floor:"1F",window:"自选台",price:13,category:"米饭",emoji:"🍚",
+   desc:"典型食堂家常味，番茄炒蛋和回锅肉稳定发挥。",tags:["家常","便宜"],up:73,down:24,reviews:[]},
+  {id:"d14",name:"石锅拌饭",campus:"wangjiang",canteen:"w2",floor:"1F",window:"03号",price:15,category:"米饭",emoji:"🍛",
+   desc:"石锅现做，锅巴香，酱偏甜，饭点要排队。",tags:["锅巴","排队"],up:55,down:21,reviews:[]},
+  {id:"d15",name:"干锅排骨",campus:"wangjiang",canteen:"w3",floor:"2F",window:"07号",price:23,category:"干锅",emoji:"🍲",
+   desc:"排骨给得不少，配菜可以自选，适合两三个人。",tags:["香辣","分量"],up:61,down:17,reviews:[]},
+  {id:"d16",name:"牛肉面",campus:"wangjiang",canteen:"w4",floor:"1F",window:"11号",price:14,category:"面食",emoji:"🍜",
+   desc:"汤头偏清，面条偏软，胜在出餐快。",tags:["汤头","快"],up:48,down:12,reviews:[]},
+  {id:"d17",name:"锅包肉",campus:"wangjiang",canteen:"w5",floor:"2F",window:"05号",price:19,category:"炒菜",emoji:"🍖",
+   desc:"酸甜口，外壳偏厚，北方同学说很正宗。",tags:["酸甜","北方味"],up:84,down:15,reviews:[
+    {id:"r6",user:"东北人",rating:5,text:"在成都吃到这个味儿不容易，酸甜口对了。",tags:["北方味"],time:"2026-11-14"}
+  ]},
+  {id:"d18",name:"牛肉面",campus:"wangjiang",canteen:"w6",floor:"1F",window:"02号",price:14,category:"面食",emoji:"🍜",
+   desc:"小吃城的招牌，汤浓面劲，晚上十点还在营业。",tags:["夜宵","快"],up:90,down:9,reviews:[]},
+  {id:"d19",name:"红油抄手",campus:"wangjiang",canteen:"w7",floor:"1F",window:"01号",price:12,category:"面食",emoji:"🥟",
+   desc:"皮薄馅大，红油香而不燥，一两就够。",tags:["皮薄","辣"],up:70,down:5,reviews:[
+    {id:"r7",user:"面食星人",rating:5,text:"抄手皮薄，红油很香，十二块很值。",tags:["皮薄"],time:"2026-11-11"}
+  ]},
+  {id:"d20",name:"拿铁",campus:"wangjiang",canteen:"w8",floor:"1F",window:"吧台",price:12,category:"饮品",emoji:"☕",
+   desc:"环境不错，咖啡偏淡，适合自习，不适合赶时间。",tags:["环境好","偏贵"],up:28,down:39,reviews:[
+    {id:"r8",user:"咖啡续命",rating:2,text:"十二块喝了个咖啡味的水，还是去外面买吧。",tags:["偏淡"],time:"2026-11-17"}
+  ]},
+  {id:"d21",name:"焖羊肉",campus:"wangjiang",canteen:"w9",floor:"1F",window:"04号",price:26,category:"炒菜",emoji:"🍖",
+   desc:"冬天限定，羊肉炖得烂，膻味略重，价格偏高。",tags:["冬日","膻"],up:57,down:19,reviews:[]},
+  {id:"d22",name:"大盘鸡",campus:"wangjiang",canteen:"w10",floor:"1F",window:"02号",price:24,category:"炒菜",emoji:"🍗",
+   desc:"分量大，皮带面吸汁，两个人吃刚好。",tags:["分量","面片"],up:66,down:11,reviews:[]},
+
+  {id:"d23",name:"川味小炒",campus:"huaxi",canteen:"h1",floor:"1F",window:"08号",price:18,category:"炒菜",emoji:"🥘",
+   desc:"现炒小炒，辣度可调，配米饭很下饭。",tags:["下饭","实惠"],up:76,down:14,reviews:[
+    {id:"r9",user:"华西打工人",rating:5,text:"十八块两荤一素，味道比外卖强多了。",tags:["实惠"],time:"2026-11-15"}
+  ]},
+  {id:"d24",name:"杂酱面",campus:"huaxi",canteen:"h1",floor:"2F",window:"03号",price:10,category:"面食",emoji:"🍜",
+   desc:"酱香浓，面量足，出餐快，适合赶时间。",tags:["快","管饱"],up:52,down:8,reviews:[]},
+  {id:"d25",name:"冒菜",campus:"huaxi",canteen:"h2",floor:"1F",window:"06号",price:15,category:"冒菜",emoji:"🥘",
+   desc:"自选冒菜，汤底偏辣，菜品种类还行。",tags:["自选","辣"],up:63,down:22,reviews:[]},
+  {id:"d26",name:"炸串",campus:"huaxi",canteen:"h2",floor:"1F",window:"09号",price:10,category:"小吃",emoji:"🍢",
+   desc:"炸得偏干，油有点旧，胜在便宜解馋。",tags:["解馋","偏油"],up:27,down:45,reviews:[
+    {id:"r10",user:"夜宵爱好者",rating:2,text:"十块钱三串，油味有点重，吃完口渴。",tags:["偏油"],time:"2026-11-13"}
+  ]},
+  {id:"d27",name:"牛肉面",campus:"huaxi",canteen:"h3",floor:"1F",window:"01号",price:13,category:"面食",emoji:"🍜",
+   desc:"清真档口，清汤牛肉面，牛肉片给得实在。",tags:["清汤","牛肉"],up:38,down:6,reviews:[]}
+];
+
+const CATS = ["全部","米饭","面食","冒菜","干锅","炒菜","小吃","汤锅","轻食","饮品"];
+const TAG_POOL = ["实惠","分量足","排队快","锅气","下饭","重口","清淡","夜宵","减脂","偏贵","偏油","出餐慢","环境好"];
+
+/* ================= 状态 ================= */
+let state = {campus:"all", canteen:"all", cat:"全部", type:"all", kw:"", sort:"score", mapCampus:"jiangan"};
+let data = {dishes:[], votes:{}};
+let currentDish = null;
+let pickedStars = 0;
+
+/* ================= 存取 ================= */
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){
+      const obj = JSON.parse(raw);
+      if(obj && Array.isArray(obj.dishes) && obj.dishes.length){ data = obj; return; }
+    }
+  }catch(e){}
+  data = {dishes: JSON.parse(JSON.stringify(SEED)), votes:{}};
+  save();
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){}
+}
+
+/* ================= 工具 ================= */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function canteenOf(id){ return CANTEENS.find(c=>c.id===id); }
+function dishById(id){ return data.dishes.find(d=>d.id===id); }
+function ratio(d){ const t=d.up+d.down; return t? d.up/t : 0.5; }
+function avgRating(d){ if(!d.reviews.length) return 0; return d.reviews.reduce((s,r)=>s+r.rating,0)/d.reviews.length; }
+function stars(n){ n=Math.round(n); return "★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n); }
+function loc(d){ const c=canteenOf(d.canteen); return CAMPUS[d.campus]+" · "+(c?c.name:"")+(d.floor?" "+d.floor:"")+(d.window?" · "+d.window:""); }
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2200); }
+function lastTime(d){ return d.reviews.length? d.reviews[d.reviews.length-1].time : "2000-01-01"; }
+
+/* ================= 筛选 ================= */
+function list(){
+  let arr = data.dishes.slice();
+  if(state.campus!=="all") arr = arr.filter(d=>d.campus===state.campus);
+  if(state.canteen!=="all") arr = arr.filter(d=>d.canteen===state.canteen);
+  if(state.cat!=="全部") arr = arr.filter(d=>d.category===state.cat);
+  if(state.type==="red") arr = arr.filter(d=>ratio(d)>=0.5);
+  if(state.type==="black") arr = arr.filter(d=>ratio(d)<0.5);
+  if(state.kw.trim()){
+    const k = state.kw.trim().toLowerCase();
+    arr = arr.filter(d=>{
+      const c = canteenOf(d.canteen);
+      return (d.name+" "+(c?c.name:"")+" "+d.tags.join(" ")+" "+d.category).toLowerCase().includes(k);
+    });
+  }
+  const s = state.sort;
+  if(s==="price") arr.sort((a,b)=>a.price-b.price);
+  else if(s==="hot") arr.sort((a,b)=>(b.up+b.down)-(a.up+a.down));
+  else if(s==="new") arr.sort((a,b)=>lastTime(b).localeCompare(lastTime(a)));
+  else arr.sort((a,b)=>ratio(b)-ratio(a) || (b.up+b.down)-(a.up+a.down));
+  return arr;
+}
+
+/* ================= 渲染：统计 ================= */
+function renderStats(){
+  const dishes = data.dishes;
+  const reviews = dishes.reduce((s,d)=>s+d.reviews.length,0);
+  const reds = dishes.filter(d=>ratio(d)>=0.5).length;
+  const rate = dishes.length? Math.round(reds/dishes.length*100) : 0;
+  document.getElementById("heroStats").innerHTML = [
+    [dishes.length,"收录菜品"],
+    [new Set(dishes.map(d=>d.canteen)).size,"覆盖食堂"],
+    [reviews,"条文字评价"],
+    [rate+"%","红榜占比"]
+  ].map(([n,l])=>`<div class="hstat"><b>${n}</b><span>${l}</span></div>`).join("");
+}
+
+/* ================= 渲染：控件 ================= */
+function renderControls(){
+  document.getElementById("campusSeg").innerHTML =
+    [{v:"all",t:"全部校区"},{v:"jiangan",t:"江安"},{v:"wangjiang",t:"望江"},{v:"huaxi",t:"华西"}]
+    .map(o=>`<button data-act="campus" data-v="${o.v}" class="${state.campus===o.v?"on":""}">${o.t}</button>`).join("");
+
+  document.getElementById("catChips").innerHTML =
+    CATS.map(c=>`<button class="chip ${state.cat===c?"on":""}" data-act="cat" data-v="${c}">${c}</button>`).join("");
+
+  const sel = document.getElementById("canteenSel");
+  const cs = CANTEENS.filter(c=>state.campus==="all"||c.campus===state.campus)
+    .sort((a,b)=>CAMPUS_ORDER.indexOf(a.campus)-CAMPUS_ORDER.indexOf(b.campus));
+  if(state.canteen!=="all" && !cs.some(c=>c.id===state.canteen)) state.canteen="all";
+  sel.innerHTML = `<option value="all">全部食堂</option>` +
+    cs.map(c=>`<option value="${c.id}" ${state.canteen===c.id?"selected":""}>${CAMPUS[c.campus]} · ${c.name}</option>`).join("");
+
+  const chips = document.getElementById("canteenChips");
+  chips.innerHTML = cs.map(c=>`<button class="chip ${state.canteen===c.id?"on":""}" data-act="canteen" data-v="${c.id}">${c.name}</button>`).join("");
+
+  document.querySelectorAll("#typeSeg button").forEach(b=>b.classList.toggle("on", b.dataset.v===state.type));
+  document.getElementById("sortSel").value = state.sort;
+}
+
+/* ================= 渲染：卡片 ================= */
+function card(d){
+  const r = Math.round(ratio(d)*100);
+  const avg = avgRating(d);
+  const voted = data.votes[d.id];
+  const good = ratio(d)>=0.5;
+  return `
+  <article class="card">
+    <div class="emoji">${d.emoji||"🍽️"}</div>
+    <div class="body">
+      <div class="row1">
+        <span class="name">${esc(d.name)}</span>
+        <span class="badge ${good?"red":"black"}">${good?"红榜":"黑榜"}</span>
+        ${avg?`<span class="hint">${stars(avg)} ${avg.toFixed(1)}</span>`:""}
+      </div>
+      <div class="loc">📍 ${esc(loc(d))}</div>
+      <div class="desc">${esc(d.desc)}</div>
+      <div class="tags">${d.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="foot">
+        <div class="score">
+          <div class="bar"><i style="width:${Math.max(6,r)}%"></i></div>
+          <small>推荐度 ${r}% · ${d.up+d.down} 人投票</small>
+        </div>
+        <div class="price">¥${d.price}<small>/份</small></div>
+        <button class="mini ${voted==="up"?"on-up":""}" data-act="vote" data-v="up" data-id="${d.id}">👍 ${d.up}</button>
+        <button class="mini ${voted==="down"?"on-down":""}" data-act="vote" data-v="down" data-id="${d.id}">👎 ${d.down}</button>
+        <button class="mini" data-act="open" data-id="${d.id}">详情</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderGrid(){
+  const arr = list();
+  const g = document.getElementById("grid");
+  g.innerHTML = arr.map(card).join("");
+  document.getElementById("empty").style.display = arr.length? "none":"block";
+  document.getElementById("resultCount").textContent = `共 ${arr.length} 个菜品`;
+}
+
+/* ================= 渲染：食堂地图 ================= */
+function renderMap(){
+  document.querySelectorAll("#mapSeg button").forEach(b=>b.classList.toggle("on", b.dataset.v===state.mapCampus));
+  const cs = CANTEENS.filter(c=>c.campus===state.mapCampus);
+  document.getElementById("mapHint").textContent = `${CAMPUS[state.mapCampus]} · 共 ${cs.length} 个食堂`;
+  document.getElementById("mapGrid").innerHTML = cs.map(c=>{
+    const ds = data.dishes.filter(d=>d.canteen===c.id);
+    const top = ds.slice().sort((a,b)=>ratio(b)-ratio(a))[0];
+    const avg = ds.length? (ds.reduce((s,d)=>s+d.price,0)/ds.length).toFixed(1) : "-";
+    return `<div class="canteen">
+      <h3><span class="dot"></span>${esc(c.name)}</h3>
+      <div class="addr">📍 ${esc(c.landmark)}</div>
+      <div class="meta"><span>楼层 <b>${c.floors}F</b></span><span>菜品 <b>${ds.length}</b></span><span>人均 <b>¥${avg}</b></span></div>
+      ${top?`<div class="top-dish"><span>招牌</span><b>${esc(top.name)} · ¥${top.price}</b></div>`:`<div class="top-dish"><span>暂无菜品</span><b>等你投稿</b></div>`}
+      <button class="mini" style="margin-top:10px;width:100%" data-act="view-canteen" data-v="${c.id}">看这家食堂的菜</button>
+    </div>`;
+  }).join("");
+}
+
+/* ================= 渲染：全部 ================= */
+function renderAll(){ renderStats(); renderControls(); renderGrid(); renderMap(); }
+
+/* ================= 菜品详情 ================= */
+function openDish(id){
+  const d = dishById(id); if(!d) return;
+  currentDish = d;
+  const r = Math.round(ratio(d)*100);
+  const c = canteenOf(d.canteen);
+  const avg = avgRating(d);
+  document.getElementById("dishTitle").textContent = d.name;
+  document.getElementById("dishBody").innerHTML = `
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">
+      <div class="emoji" style="width:64px;height:64px;font-size:30px;border-radius:16px;background:#f4ecdd;display:grid;place-items:center">${d.emoji||"🍽️"}</div>
+      <div>
+        <div style="font-size:20px;font-weight:900">${esc(d.name)} <span class="badge ${r>=50?"red":"black"}">${r>=50?"红榜":"黑榜"}</span></div>
+        <div class="hint">${avg?stars(avg)+" "+avg.toFixed(1)+" 分 · ":""}${d.up+d.down} 人投票 · 推荐度 ${r}%</div>
+      </div>
+      <div class="price" style="margin-left:auto;font-size:22px">¥${d.price}</div>
+    </div>
+
+    <h4>位置信息</h4>
+    <div class="info-grid">
+      <div><span class="k">校区</span><br><b>${CAMPUS[d.campus]}</b></div>
+      <div><span class="k">食堂</span><br><b>${esc(c?c.name:"")}</b></div>
+      <div><span class="k">楼层</span><br><b>${esc(d.floor||"未标注")}</b></div>
+      <div><span class="k">窗口</span><br><b>${esc(d.window||"未标注")}</b></div>
+      <div style="grid-column:1/-1"><span class="k">怎么走</span><br><b>${esc(c?c.landmark:"")}</b></div>
+    </div>
+
+    <h4>菜品简介</h4>
+    <p style="font-size:13.5px">${esc(d.desc)}</p>
+    <div class="tags" style="margin-top:8px">${d.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+
+    <h4>同学评价（${d.reviews.length}）</h4>
+    ${d.reviews.length?d.reviews.slice().reverse().map(rv=>`
+      <div class="review">
+        <div class="who"><b>${esc(rv.user)}</b><span class="stars">${stars(rv.rating)}</span><span>${esc(rv.time)}</span></div>
+        <p>${esc(rv.text)}</p>
+        ${rv.tags&&rv.tags.length?`<div class="tags">${rv.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
+      </div>`).join(""):`<p class="hint">还没有文字评价，来写第一条。</p>`}
+
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="mini ${data.votes[d.id]==="up"?"on-up":""}" data-act="vote" data-v="up" data-id="${d.id}">👍 推荐 ${d.up}</button>
+      <button class="mini ${data.votes[d.id]==="down"?"on-down":""}" data-act="vote" data-v="down" data-id="${d.id}">👎 避雷 ${d.down}</button>
+    </div>`;
+  document.getElementById("dishReviewBtn").onclick = ()=>openSubmit(d.id);
+  document.getElementById("dishOverlay").classList.add("open");
+}
+
+/* ================= 投票 ================= */
+function vote(id, type){
+  const d = dishById(id); if(!d) return;
+  if(data.votes[id]){ toast("你已经投过票了，可以把机会留给别的菜"); return; }
+  if(type==="up") d.up++; else d.down++;
+  data.votes[id] = type;
+  save(); renderAll();
+  if(currentDish && currentDish.id===id) openDish(id);
+  toast(type==="up"?"已推荐，感谢投喂 🙏":"已避雷，帮下一位同学排雷 🫡");
+}
+
+/* ================= 投稿 ================= */
+function openSubmit(id){
+  const sel = document.getElementById("rfDish");
+  sel.innerHTML = CAMPUS_ORDER.map(cp=>{
+    const ds = data.dishes.filter(d=>d.campus===cp);
+    return `<optgroup label="${CAMPUS[cp]}">`+ds.map(d=>`<option value="${d.id}" ${id===d.id?"selected":""}>${esc(d.name)}（${esc(canteenOf(d.canteen).name)}）</option>`).join("")+`</optgroup>`;
+  }).join("");
+  document.getElementById("rfTags").innerHTML = TAG_POOL.map(t=>`<button type="button" class="chip" data-tag="${t}">${t}</button>`).join("");
+  pickedStars = 0; setStars(0);
+  document.getElementById("rfText").value = "";
+  document.getElementById("rfUser").value = "";
+  document.getElementById("rfNew").checked = false;
+  document.getElementById("newDishFields").style.display = "none";
+  updateSentiment("");
+  syncNewCanteens();
+  document.getElementById("submitOverlay").classList.add("open");
+}
+
+function syncNewCanteens(){
+  const cp = document.getElementById("rfCampus").value;
+  document.getElementById("rfCanteen").innerHTML =
+    CANTEENS.filter(c=>c.campus===cp).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+}
+
+function setStars(n){
+  pickedStars = n;
+  document.querySelectorAll("#rfStars span").forEach(s=>s.classList.toggle("on", Number(s.dataset.v)<=n));
+}
+
+/* 轻量情感分析：词典 + 规则，仅用于辅助判断 */
+const POS = ["好吃","香","实惠","便宜","分量足","分量大","推荐","新鲜","干净","快","巴适","赞","惊艳","划算","入味","筋道","给得实在","不错","顶","爱了","续命","值"];
+const NEG = ["难吃","贵","少","咸","油","腥","冷","慢","排队","踩雷","退","不新鲜","失望","糊","腻","服务差","刺客","冤种","凉","干","一般","口渴","膻"];
+function analyze(text){
+  let p=0,n=0;
+  POS.forEach(w=>{ if(text.includes(w)) p++; });
+  NEG.forEach(w=>{ if(text.includes(w)) n++; });
+  const total=p+n;
+  const score = total? (p-n)/total : 0;
+  let label="中性", cls="";
+  if(total>=1 && score>0.2){ label="偏正面"; cls="pos"; }
+  else if(total>=1 && score<-0.2){ label="偏负面"; cls="neg"; }
+  return {label,cls,score,p,n,total};
+}
+function updateSentiment(text){
+  const box = document.getElementById("rfSentiment");
+  if(!text.trim()){ box.className="sentiment"; box.textContent="AI 情感分析：等待输入…"; return; }
+  const a = analyze(text);
+  box.className = "sentiment "+a.cls;
+  box.textContent = `AI 情感分析：${a.label}（命中正面词 ${a.p} 个、负面词 ${a.n} 个）`;
+}
+
+/* ================= AI 推荐 ================= */
+function recommend(){
+  const budget = Number(document.getElementById("budget").value);
+  const taste = document.getElementById("taste").value;
+  const scene = document.getElementById("scene").value;
+  const scored = data.dishes.map(d=>{
+    const r = ratio(d);
+    const pop = Math.min(1,(d.up+d.down)/200);
+    const priceFit = d.price<=budget ? 1-Math.min(0.5,(budget-d.price)/budget*0.5) : Math.max(0,1-(d.price-budget)/8);
+    let tasteFit = 0.4;
+    if(taste==="不限") tasteFit = 0.7;
+    else if(taste==="辣") tasteFit = (d.tags.join("").includes("辣")||d.name.includes("辣")||d.name.includes("干锅")||d.category==="冒菜")?1:0.2;
+    else if(taste==="清淡") tasteFit = (d.tags.join("").includes("清")||d.category==="轻食"||d.category==="汤锅"||d.name.includes("清汤"))?1:0.3;
+    else if(taste==="面食") tasteFit = d.category==="面食"?1:0.1;
+    else if(taste==="米饭") tasteFit = (d.category==="米饭"||d.category==="炒菜")?1:0.2;
+    else if(taste==="小吃") tasteFit = d.category==="小吃"?1:0.2;
+    let sceneFit = 0.5;
+    if(scene==="赶时间") sceneFit = (d.category==="面食"||d.category==="小吃"||d.category==="米饭")?1:0.3;
+    if(scene==="犒劳") sceneFit = d.price>=18?1:0.4;
+    if(scene==="减脂") sceneFit = (d.category==="轻食"||d.category==="汤锅"||d.tags.join("").includes("清淡"))?1:0.2;
+    const score = 0.45*r*100 + 20*pop + 20*priceFit + 10*tasteFit + 5*sceneFit;
+    return {d,score,priceFit};
+  }).sort((a,b)=>b.score-a.score).slice(0,3);
+
+  document.getElementById("aiResult").innerHTML = `
+    <h4>为你挑了 3 个 · 预算 ¥${budget} · ${taste} · ${scene}</h4>
+    ${scored.map(({d,priceFit})=>`
+      <div class="ai-item">
+        <div class="e">${d.emoji||"🍽️"}</div>
+        <div class="t">
+          <b>${esc(d.name)}</b>
+          <p>${esc(loc(d))} · ¥${d.price} · 推荐度 ${Math.round(ratio(d)*100)}%</p>
+          <p>${d.price<=budget?"价格在预算内":"略超预算"}，${Math.round(ratio(d)*100)>=60?"口碑不错":"评价一般"}，${d.tags.slice(0,2).join(" / ")}</p>
+        </div>
+        <button class="mini" data-act="open" data-id="${d.id}">看看</button>
+      </div>`).join("")}
+    <p class="hint" style="margin-top:12px">评分 = 推荐度×0.45 + 人气 + 价格匹配 + 口味 + 场景；纯本地计算。</p>`;
+}
+
+/* ================= 导入导出 ================= */
+function exportData(){
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "scu-food-data.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast("数据已导出");
+}
+
+/* ================= 事件 ================= */
+document.addEventListener("click", e=>{
+  const el = e.target.closest("[data-act]");
+  if(!el) return;
+  const act = el.dataset.act;
+  if(act==="campus"){ state.campus=el.dataset.v; state.canteen="all"; renderAll(); }
+  else if(act==="canteen"){ state.canteen = state.canteen===el.dataset.v?"all":el.dataset.v; renderAll(); }
+  else if(act==="cat"){ state.cat = el.dataset.v; renderAll(); }
+  else if(act==="type"){ state.type = el.dataset.v; renderAll(); }
+  else if(act==="map-campus"){ state.mapCampus = el.dataset.v; renderMap(); }
+  else if(act==="view-canteen"){ state.campus = canteenOf(el.dataset.v).campus; state.canteen = el.dataset.v; renderAll(); document.getElementById("list").scrollIntoView({behavior:"smooth"}); }
+  else if(act==="open"){ openDish(el.dataset.id); }
+  else if(act==="vote"){ vote(el.dataset.id, el.dataset.v); }
+  else if(act==="close"){ document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("open")); }
+  else if(act==="submit-open"){ openSubmit(); }
+  else if(act==="random"){
+    const arr = list();
+    if(!arr.length){ toast("当前筛选下没有菜品"); return; }
+    openDish(arr[Math.floor(Math.random()*arr.length)].id);
+  }
+  else if(act==="export"){ exportData(); }
+  else if(act==="reset"){
+    if(confirm("确定恢复示例数据？你自己提交的评价会丢失。")){
+      data = {dishes: JSON.parse(JSON.stringify(SEED)), votes:{}};
+      save(); renderAll(); toast("已重置为示例数据");
+    }
+  }
+  else if(act==="import"){ document.getElementById("importFile").click(); }
+});
+
+document.getElementById("importFile").addEventListener("change", e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = ()=>{
+    try{
+      const obj = JSON.parse(rd.result);
+      if(!obj || !Array.isArray(obj.dishes)) throw new Error("bad");
+      data = {dishes:obj.dishes, votes:obj.votes||{}};
+      save(); renderAll(); toast("导入成功");
+    }catch(err){ toast("导入失败：不是有效的 JSON 数据"); }
+  };
+  rd.readAsText(f);
+  e.target.value = "";
+});
+
+document.getElementById("kw").addEventListener("input", e=>{ state.kw=e.target.value; renderGrid(); });
+document.getElementById("canteenSel").addEventListener("change", e=>{ state.canteen=e.target.value; renderAll(); });
+document.getElementById("sortSel").addEventListener("change", e=>{ state.sort=e.target.value; renderGrid(); });
+
+document.querySelectorAll("#rfStars span").forEach(s=>{
+  s.addEventListener("click", ()=>setStars(Number(s.dataset.v)));
+});
+document.getElementById("rfText").addEventListener("input", e=>updateSentiment(e.target.value));
+document.getElementById("rfTags").addEventListener("click", e=>{
+  const b = e.target.closest("[data-tag]"); if(!b) return;
+  b.classList.toggle("on");
+});
+document.getElementById("rfNew").addEventListener("change", e=>{
+  document.getElementById("newDishFields").style.display = e.target.checked?"block":"none";
+});
+document.getElementById("rfCampus").addEventListener("change", syncNewCanteens);
+
+document.getElementById("reviewForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const text = document.getElementById("rfText").value.trim();
+  const user = document.getElementById("rfUser").value.trim() || "匿名干饭人";
+  if(!text){ toast("写一句话再提交吧"); return; }
+  if(!pickedStars){ toast("先打个分"); return; }
+
+  const isNew = document.getElementById("rfNew").checked;
+  let dish;
+  if(isNew){
+    const name = document.getElementById("rfName").value.trim();
+    if(!name){ toast("新菜品要填名称"); return; }
+    dish = {
+      id:"u"+Date.now(), name, campus:document.getElementById("rfCampus").value,
+      canteen:document.getElementById("rfCanteen").value,
+      floor:document.getElementById("rfFloor").value.trim(),
+      window:document.getElementById("rfWindow").value.trim(),
+      price:Number(document.getElementById("rfPrice").value)||0,
+      category:document.getElementById("rfCat").value,
+      emoji:"🍽️", desc:text.slice(0,50), tags:[], up:0, down:0, reviews:[]
+    };
+    data.dishes.push(dish);
+  }else{
+    dish = dishById(document.getElementById("rfDish").value);
+  }
+  if(!dish){ toast("没有找到这个菜品"); return; }
+
+  const tags = [...document.querySelectorAll("#rfTags .on")].map(b=>b.dataset.tag);
+  const review = {id:"r"+Date.now(), user, rating:pickedStars, text, tags, time:new Date().toISOString().slice(0,10)};
+  dish.reviews.push(review);
+  if(pickedStars>=4) dish.up++; else dish.down++;
+  if(isNew) dish.tags = tags.slice(0,2);
+
+  save(); renderAll();
+  document.getElementById("submitOverlay").classList.remove("open");
+  openDish(dish.id);
+  toast("评价已上墙，感谢投喂 🍚");
+});
+
+document.querySelectorAll(".overlay").forEach(ov=>{
+  ov.addEventListener("click", e=>{ if(e.target===ov) ov.classList.remove("open"); });
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("open")); });
+
+document.getElementById("budget").addEventListener("input", e=>{ document.getElementById("budgetVal").textContent = e.target.value; });
+document.getElementById("aiRun").addEventListener("click", recommend);
+
+/* ================= 启动 ================= */
+load();
+renderAll();
+recommend();
+</script>
+</body>
+</html>
